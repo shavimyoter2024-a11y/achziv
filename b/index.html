@@ -307,6 +307,26 @@
     .optin { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 12px; font: 500 13px/19px var(--f-body); text-align: right; cursor: pointer; }
     .optin input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: #1c2a3a; }
     .optin.bad span { color: var(--danger); }
+
+    /* ═════ ראש הדף: חוף סלעי (טום בחר 10/12) ═════ */
+    .hero { background: #e9f1f8 url(assets/hero.jpg) 88% bottom / cover no-repeat; padding: 0; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(233,241,248,.95) 0, rgba(233,241,248,.9) 210px, rgba(233,241,248,0) 310px); }
+    .hero .tag { margin-top: 4px; }
+    .sheet { position: relative; width: 100%; max-width: 520px; margin-inline: auto; background: #fff; border-radius: 20px; padding: 4px 16px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .sheet .offer-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; max-width: none; margin-bottom: 12px; }
+    .sheet .action { margin-top: 0; }
+    .credit { position: absolute; top: -30px; left: 0; font: 400 12px/16px var(--f-body); padding: 3px 8px; border-radius: 6px; background: rgba(28,42,58,.55); color: #fff; }
+    @media (max-width: 959px) {
+      .hero-grid { display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(560px, calc(100vh - 57px), 720px); min-height: clamp(560px, calc(100svh - 57px), 720px); padding: 20px 0; }
+    }
+    @media (min-width: 960px) {
+      .hero { background-position: center bottom; }
+      .hero::before { background: linear-gradient(to left, rgba(233,241,248,.95) 0, rgba(233,241,248,.85) 45%, rgba(233,241,248,0) 70%); }
+      .sheet { max-width: 440px; justify-self: end; align-self: end; padding: 12px 28px 28px; }
+      .sheet .action { padding: 0; border: 0; box-shadow: none; background: none; max-width: none; }
+      .sheet .offer-card { min-height: 96px; }
+      .credit { top: auto; bottom: -34px; }
+    }
   </style>
 </head>
 <body>
@@ -329,23 +349,24 @@
           <p class="tag" id="heroTag"><span class="dot" aria-hidden="true"></span><span data-tag-text>וובינר לייב בזום · ללא עלות</span></p>
           <h1><span class="l1">דירות חדשות באכזיב.</span> <span class="l2">ליד הים.</span></h1>
           <p class="when" id="heroWhen">יום שלישי · <b class="ltr">29.12.2026</b> · <span class="ltr">20:00</span></p>
-          <div class="offer-wrap">
-            <div class="offer-card">
-              <div>
-                <span class="lbl">3 חדרים החל מ-</span>
-                <span class="val"><span class="num ltr">1.49</span><span class="unit">מיליון ש״ח</span></span>
-              </div>
-              <div>
-                <span class="lbl">תנאי תשלום</span>
-                <span class="val"><span class="num ltr">10/90</span></span>
-              </div>
+        </div>
+        <!-- גיליון לבן בתחתית התמונה: המספרים והכפתור (עיצוב "חוף סלעי", טום בחר 10/12) -->
+        <div class="sheet">
+          <span class="credit">התמונה להמחשה בלבד</span>
+          <div class="offer-card">
+            <div>
+              <span class="lbl">3 חדרים החל מ-</span>
+              <span class="val"><span class="num ltr">1.49</span><span class="unit">מיליון ש״ח</span></span>
+            </div>
+            <div>
+              <span class="lbl">תנאי תשלום</span>
+              <span class="val"><span class="num ltr">10/90</span></span>
             </div>
           </div>
-        </div>
-        <!-- אזור הפעולה של גרסה ב: כפתור שמגליל לטופס -->
-        <div class="action">
-          <a class="btn block" href="#register" data-cta="hero">שריינו לי מקום</a>
-          <p class="assure">ללא עלות וללא התחייבות</p>
+          <div class="action">
+            <a class="btn block" href="#register" data-cta="hero">שריינו לי מקום</a>
+            <p class="assure">ללא עלות וללא התחייבות</p>
+          </div>
         </div>
       </div>
     </section>
