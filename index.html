@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- וובינר אכזיב · כתובת אחת לקמפיין. כל גולש מקבל אחת מ-4 גרסאות בחלוקה שווה, ותמיד את אותה גרסה (localStorage).
+     ?v=a|b|c|d מכריח גרסה לבדיקה. ה-UTM ושאר הפרמטרים עוברים לגרסה כמו שהם. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" /><title>וובינר אכזיב · שווים יותר</title>
+<script>
+(function () {
+  var V = ["a", "b", "c", "d"], v = "";
+  try { var q = new URLSearchParams(location.search).get("v"); if (V.indexOf(q) > -1) v = q; } catch (e) {}
+  if (!v) { try { v = localStorage.getItem("sy_v_achziv") || ""; } catch (e) {} }
+  if (V.indexOf(v) < 0) v = V[Math.floor(Math.random() * V.length)];
+  try { localStorage.setItem("sy_v_achziv", v); } catch (e) {}
+  location.replace(v + "/" + location.search + location.hash);
+})();
+</script>
+</head>
+<body><noscript><a href="a/">להרשמה לוובינר</a></noscript></body>
+</html>

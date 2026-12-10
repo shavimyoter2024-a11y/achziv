@@ -1,0 +1,728 @@
+<!doctype html>
+<!--
+  וובינר אכזיב · גרסה ב (הדף המלא). נבנה מהשלד של .claude/skills/landing-page/template
+  לפי landing-pages/achziv/_work: brief.md, structure.md, copy.md, design.md
+  בלוק הפתיחה (מהכותרת העליונה עד סוף כרטיס ההצעה) משותף לארבע הגרסאות. לא לשנות אותו רק כאן.
+  הטופס במצב בדיקה: לא שולח לשום מקום. החיבור לפילאאוט נבנה בגרסה א ומוחלף כאן במקום המסומן FORM-SLOT.
+-->
+<html lang="he" dir="rtl" data-palette="glass" data-variant="b">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, date=no" />
+  <title>וובינר אכזיב נהריה · דירות חדשות ליד הים · שווים יותר</title>
+  <meta name="description" content="וובינר לייב בזום, ללא עלות, על הדירות החדשות באכזיב, נהריה. יום שלישי 29.12.2026 ב-20:00. ההרשמה בדף." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:title" content="דירות חדשות באכזיב. ליד הים." />
+  <meta property="og:description" content="וובינר לייב בזום, ללא עלות. יום שלישי 29.12.2026 ב-20:00." />
+  <!-- og:image, og:url ו-canonical: נכנסים כשנקבעת הכתובת הסופית של הדף (כתובת מלאה, https) -->
+  <link rel="icon" href="assets/logo-144.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Heebo:wght@500;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Heebo:wght@500;800;900&display=swap" rel="stylesheet" /></noscript>
+  <script>document.documentElement.classList.add("js");
+    // רשת ביטחון: אם הסקריפט הראשי לא רץ, התוכן לא נשאר שקוף
+    setTimeout(function () { if (!window.__revealOk) document.documentElement.classList.remove("js"); }, 2500);</script>
+  <style>
+    /* ═════ ערכת "זכוכית בהירה", בגרסה שטוחה (design.md סעיפים 1, 2) ═════ */
+    :root, [data-palette="glass"] {
+      --bg:#e9f1f8; --surface:#ffffff; --surface-2:#dde5ed; --text:#1c2a3a; --text-soft:#4b5b6c;
+      --line:rgba(28,42,58,.12); --horizon:rgba(28,42,58,.18); --field-border:#7c8896;
+      --brand:#3c4f1e; --kicker:#8a6513; --accent:#e8bd57; --accent-hover:#f1cf7c; --accent-ink:#241c00; --accent-edge:#c9982e;
+      --band-bg:#1c2a3a; --band-text:#ffffff; --band-soft:rgba(255,255,255,.78); --band-accent:#e8bd57;
+      --focus:#1c2a3a; --danger:#a03a26; --ok:#3c4f1e; --map-sea:#cfdbe7;
+      --shadow:0 1px 2px rgba(28,42,58,.06);
+      --r-card:16px; --r-btn:12px; --r-lg:24px;
+    }
+    :root {
+      --f-display:"Heebo","Assistant",system-ui,sans-serif;
+      --f-body:"Assistant","Heebo",system-ui,"Segoe UI",sans-serif;
+      --t-h2:clamp(30px,5.2vw,44px); --t-body:17px;
+      --gutter:max(24px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); --maxw:1140px; --narrow:720px; --section-y:clamp(64px,10vh,112px);
+      --btn-h:56px; --ease:cubic-bezier(.22,1,.36,1);
+      --hero-gap:16px;
+    }
+
+    /* ═════ בסיס ═════ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--f-display); margin: 0; }
+    p { margin: 0; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(var(--maxw), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+    .narrow { width: min(var(--narrow), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .skip { position: absolute; inset-inline-start: 16px; top: -80px; z-index: 60; background: var(--text); color: #fff; padding: 8px 16px; border-radius: 8px; }
+    .skip:focus { top: 16px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+    /* ═════ פס מצב בדיקה (פנימי, לא עולה לאוויר) ═════ */
+    .test-strip { height: 28px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-ink); font: 700 13px/1 var(--f-body); }
+
+    /* ═════ כפתור ראשי ═════ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: var(--btn-h); padding: 0 28px; border: 0; border-radius: var(--r-btn);
+      background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 -2px 0 var(--accent-edge);
+      font: 800 18px/1.2 var(--f-display); text-decoration: none; cursor: pointer;
+      transition: background-color .2s ease-out, transform .12s ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 3px solid var(--kicker); outline-offset: 2px; border-radius: var(--r-btn); }
+    .btn[disabled] { opacity: .7; cursor: wait; }
+    .btn.block { width: 100%; }
+    .btn-second { min-height: 52px; background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); font-size: 17px; }
+    .btn-second:hover { background: var(--bg); }
+    .assure { margin-top: 8px; font: 600 14px/20px var(--f-body); color: var(--text-soft); text-align: center; }
+
+    /* ═════ כותרת עליונה ═════ */
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: center; height: 55px; }
+    .logo { height: 48px; width: 48px; }
+    .topbar .btn { display: none; min-height: 44px; padding: 0 20px; font-size: 16px; margin-inline-start: auto; }
+
+    /* ═════ פתיחה: משותפת לארבע הגרסאות (design.md סעיף 4) ═════ */
+    .hero { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--bg); padding: var(--hero-gap) 0 32px; }
+    .hero-grid { display: grid; }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .tag { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; font: 700 13px/20px var(--f-body); color: var(--kicker); }
+    .tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); flex: none; }
+    .hero h1 { margin-top: 8px; font-size: clamp(30px, 9.07vw, 34px); line-height: 38px; letter-spacing: -.01em; }
+    .hero h1 span { display: block; }
+    .hero h1 .l1 { font-weight: 500; }
+    .hero h1 .l2 { font-weight: 900; }
+    .when { margin-top: 8px; font: 600 17px/24px var(--f-body); }
+    .when b { font-weight: 700; }
+    .when s { text-decoration-thickness: 1.5px; }
+
+    .offer-wrap { position: relative; width: 100%; margin-top: var(--hero-gap); }
+    /* ה"ים" והקו: ברוחב המסך, צמודים לאמצע הכרטיס בכל רוחב. נחתכים ב-overflow של ההירו */
+    .offer-wrap::before, .offer-wrap::after {
+      content: ""; position: absolute; z-index: -1; top: 50%; width: 100vw;
+      right: calc((min(var(--maxw), 100vw - 2 * var(--gutter)) - 100vw) / 2);
+    }
+    .offer-wrap::before { height: 300vh; background: var(--surface-2); }
+    .offer-wrap::after { height: 1px; background: var(--horizon); transform-origin: right center; animation: horizon .7s var(--ease) .15s both; }
+    @keyframes horizon { from { transform: scaleX(0); } }
+
+    .offer-card {
+      display: grid; grid-template-columns: 58fr 42fr; min-height: 72px; max-width: 520px; margin-inline: auto;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow);
+    }
+    .offer-card > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 9px 8px; }
+    .offer-card > div + div { border-inline-start: 1px solid var(--line); }
+    .offer-card .lbl { font: 600 13px/20px var(--f-body); color: var(--text-soft); }
+    .offer-card .val { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+    .offer-card .num { font: 800 30px/32px var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+    .offer-card .unit { font: 600 14px/20px var(--f-body); }
+
+    .action { margin-top: var(--hero-gap); }
+
+    /* ═════ מקטעים ═════ */
+    section.block { padding: var(--section-y) 0; }
+    .sec-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px; }
+    .kicker { font: 700 14px/20px var(--f-body); color: var(--kicker); }
+    .sec-head h2 span { display: inline-block; }
+    .sec-head h2 { margin-top: 8px; font-size: var(--t-h2); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+
+    /* מקטע 2: ההצעה */
+    .s-offer { background: #fff; }
+    .terms-card { background: var(--bg); border-radius: var(--r-card); padding: 24px; text-align: center; }
+    .terms-lead { font: 600 17px/24px var(--f-body); color: var(--text-soft); }
+    .ratio { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ratio > div:first-child { text-align: right; }
+    .ratio > div:last-child { text-align: left; }
+    .ratio .pct { display: block; font: 800 44px/48px var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .ratio .cap { display: block; margin-top: 4px; font: 400 15px/22px var(--f-body); color: var(--text-soft); text-wrap: balance; }
+    .ratio-bar { margin-top: 16px; height: 16px; border-radius: 999px; background: rgba(28,42,58,.22); overflow: hidden; }
+    .ratio-bar i { display: block; width: 10%; height: 100%; background: var(--accent); transform-origin: right center; }
+    .js .ratio-bar i { transform: scaleX(0); transition: transform .6s var(--ease) .2s; }
+    .js .in .ratio-bar i, .js .ratio-bar.in i { transform: none; }
+    .terms-notes { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+    .terms-notes p { max-width: 46ch; margin-inline: auto; }
+
+    /* מקטע 3: הפרויקט והמיקום */
+    .tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .tile { min-height: 112px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); }
+    .tile .main { display: flex; flex-direction: column; align-items: center; white-space: nowrap; font: 800 17px/22px var(--f-display); }
+    .tile .main { min-height: 58px; justify-content: center; }
+    .tile .main .n { font-size: 32px; line-height: 36px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .tile .main.word { font-size: 20px; line-height: 28px; }
+    .tile .sub { margin-top: 2px; }
+    .tile .sub { font: 400 14px/20px var(--f-body); color: var(--text-soft); }
+    .facts { margin-top: 24px; text-align: center; }
+    .facts p { padding: 12px 0; text-wrap: balance; }
+    .facts p + p { border-top: 1px solid var(--line); }
+    .map-fig { margin: 24px 0 0; }
+    .map { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-card); overflow: hidden; background: #fff; border: 1px solid var(--line); direction: ltr; }
+    .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .map .pin { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; }
+    .map .pin.project { width: 16px; height: 16px; background: var(--accent); border: 2px solid var(--text); }
+    .map .pin.city { width: 8px; height: 8px; background: var(--text); }
+    .map .lab { position: absolute; direction: rtl; white-space: nowrap; font: 600 13px/18px var(--f-body); color: var(--text); }
+    .map .lab.sea { left: 15%; top: 52%; transform: translate(-50%, -50%); color: var(--text-soft); }
+    .map .lab.reserve { left: 51%; top: 18%; transform: translate(-50%, -50%); }
+    .map .lab.project { left: 46%; top: 46%; transform: translate(-50%, 12px); font-weight: 700; }
+    .map .lab.city { left: 66%; top: 80%; transform: translate(calc(-100% - 10px), -50%); }
+    .map .lab.dist { left: 42%; top: 46%; transform: translate(-100%, calc(-100% - 6px)); font: 600 13px/18px var(--f-body); color: var(--text-soft); }
+    @supports not (aspect-ratio: 1) { .map { height: 0; padding-top: 75%; } }
+    .map-fig figcaption { margin-top: 8px; text-align: center; font: 400 13px/18px var(--f-body); color: var(--text-soft); }
+
+    /* מקטע 4: מה יהיה בוובינר */
+    .band { background: var(--band-bg); color: var(--band-text); }
+    .band .kicker { color: var(--band-accent); }
+    .band :focus-visible { outline-color: #fff; }
+    .checks { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 16px; width: fit-content; max-width: 100%; }
+    .checks li { display: flex; gap: 12px; align-items: flex-start; font: 400 18px/28px var(--f-body); }
+    .checks svg { flex: none; width: 20px; height: 20px; margin-top: 4px; color: var(--band-accent); }
+
+    /* מקטע 5: טופס */
+    .s-form { background: var(--surface-2); scroll-margin-top: 16px; }
+    .s-form .sec-head { margin-bottom: 24px; }
+    .form-card { position: relative; max-width: 480px; margin-inline: auto; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; }
+    .field { margin-bottom: 8px; }
+    .field label { display: block; margin-bottom: 4px; font: 600 14px/20px var(--f-body); }
+    .field input {
+      width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--field-border); border-radius: 12px;
+      background: #fff; color: var(--text); font: 400 17px var(--f-body); transition: box-shadow .15s ease-out;
+    }
+    .field input:focus { outline: 2px solid transparent; outline-offset: 2px; border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text), 0 0 0 3px rgba(28,42,58,.18); }
+    .field input[type="tel"] { direction: ltr; text-align: right; }
+    .field .help, .field .err { display: block; margin-top: 4px; font: 400 14px/20px var(--f-body); color: var(--text-soft); }
+    .field .err { color: var(--danger); font-weight: 600; }
+    .field.bad input { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+    .form-card form .btn { margin-top: 4px; }
+    .form-msg:focus { outline: none; }
+    .form-msg { font: 600 14px/20px var(--f-body); color: var(--danger); text-align: center; }
+    .form-msg:not(:empty) { margin: 4px 0 8px; }
+    .form-fallback { margin-top: 8px; }
+    .consent { margin-top: 12px; font: 400 14px/20px var(--f-body); color: var(--text-soft); text-align: center; }
+    .consent a { text-underline-offset: 2px; padding: 12px 0; margin: -12px 0; }
+    .success { text-align: center; animation: fadein .2s ease-out both; }
+    .success.instant { animation: none; }
+    .success h3:focus { outline: none; }
+    main:focus { outline: none; }
+    .success .icon { width: 40px; height: 40px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; }
+    .success .icon svg { width: 20px; height: 20px; }
+    .success h3 { font: 800 22px/28px var(--f-display); }
+    .success p { margin-top: 4px; color: var(--text-soft); }
+    @keyframes fadein { from { opacity: 0; } }
+
+    /* ═════ פוטר ═════ */
+    footer { background: #fff; border-top: 1px solid var(--line); padding: 32px 0 calc(32px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; line-height: 22px; color: var(--text-soft); }
+    footer .logo { margin: 0 auto 12px; }
+    footer p { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
+    .legal-nav { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 0 16px; max-width: 320px; margin: 8px auto; }
+    .legal-nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: 3px; }
+
+    /* ═════ כפתור צף בנייד ═════ */
+    .sticky-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; inset: auto 0 0 0; z-index: 40; padding: 12px max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom));
+      background: #fff; border-top: 1px solid var(--line);
+      transform: translateY(110%); visibility: hidden; transition: transform .25s var(--ease), visibility 0s .25s;
+    }
+    .sticky-cta.show { transform: none; visibility: visible; transition: transform .25s var(--ease), visibility 0s; }
+
+    /* ═════ תנועה (design.md סעיף 9) ═════ */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .offer-wrap::after { animation: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .js .ratio-bar i { transform: none; transition: none; }
+      .sticky-cta, .sticky-cta.show { transition: none; }
+      .success { animation: none; }
+    }
+
+    /* ═════ מסך נמוך בנייד (דפדפן בתוך אינסטגרם / פייסבוק) ═════ */
+    @media (max-height: 600px) and (max-width: 480px) {
+      :root { --hero-gap: 12px; }
+      .hero h1 { font-size: 30px; line-height: 34px; }
+      .field input { height: 48px; }
+    }
+    @media (max-width: 340px) {
+      .offer-card .num { font-size: 26px; }
+      .tile .main .n { font-size: 28px; line-height: 32px; }
+      .ratio .pct { font-size: 40px; }
+    }
+
+    /* ═════ מסכים רחבים ═════ */
+    @media (min-width: 720px) {
+      .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .tile .main { flex-direction: row; align-items: baseline; justify-content: center; gap: 6px; line-height: 40px; min-height: 0; }
+      .tile .main .n { line-height: 40px; }
+      .tile .main.word { line-height: 40px; }
+      .tile .sub { margin-top: 0; font-size: 15px; }
+      .terms-card { padding: 40px; }
+      .ratio .pct { font: 800 64px/64px var(--f-display); }
+      .ratio .cap { font-size: 17px; line-height: 24px; }
+      .form-card { padding: 32px; }
+      .field input { height: 56px; }
+      .field label { font-size: 15px; }
+    }
+    @media (max-width: 959px) { .action { max-width: 520px; width: 100%; margin-inline: auto; } }
+    @media (min-width: 960px) {
+      body { font-size: 18px; }
+      .topbar .wrap { justify-content: flex-start; }
+      .topbar .btn { display: inline-flex; }
+      .hero { padding: 0; }
+      .hero-grid { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; align-content: center; min-height: 560px; min-height: min(640px, calc(100svh - 56px - 96px)); padding: 72px 0; }
+      .hero-copy { align-items: flex-start; text-align: start; }
+      .tag { font-size: 14px; }
+      .hero h1 { margin-top: 12px; font-size: 64px; line-height: 1.05; letter-spacing: -.02em; }
+      .when { margin-top: 16px; font-size: 20px; line-height: 28px; }
+      .offer-wrap { margin-top: 32px; }
+      .offer-card { margin-inline: 0; min-height: 104px; }
+      .offer-card > div { padding: 14px 16px; }
+      .offer-card .lbl { font-size: 15px; line-height: 22px; }
+      .offer-card .num { font-size: 44px; line-height: 48px; }
+      .offer-card .unit { font-size: 17px; }
+      .action { margin-top: 0; justify-self: end; align-self: end; width: 100%; max-width: 420px; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+      .assure { font-size: 15px; line-height: 22px; }
+      .sec-head { margin-bottom: 40px; }
+      .place-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; margin-top: 32px; }
+      .map-fig { margin: 0; order: -1; }
+      footer p { max-width: none; }
+      .legal-nav { display: flex; justify-content: center; gap: 0 24px; max-width: none; }
+      .facts p { font-size: 22px; line-height: 32px; }
+      .consent { text-wrap: balance; }
+      .map { aspect-ratio: 16 / 9; }
+      @supports not (aspect-ratio: 1) { .map { padding-top: 56.25%; } }
+      .facts { margin-top: 0; text-align: start; }
+      .facts p { padding: 20px 0; }
+      .checks li { font-size: 20px; line-height: 30px; }
+      .checks svg { margin-top: 5px; }
+      .sticky-cta { display: none; }
+    }
+    .optin { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 12px; font: 500 13px/19px var(--f-body); text-align: right; cursor: pointer; }
+    .optin input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: #1c2a3a; }
+    .optin.bad span { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <div class="test-strip" id="testStrip" hidden>מצב בדיקה · הפרטים לא נשלחים</div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <!-- מקום שמור: נעילה משותפת עם לוגו השותף, רק אחרי אישור. גובה הפס לא משתנה -->
+      <img class="logo" src="assets/logo-144.jpg" alt="שווים יותר" width="48" height="48" />
+      <a class="btn" href="#register" data-cta="topbar">שריינו לי מקום</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ═════ 1. פתיחה. משותפת לכל הגרסאות עד סוף .offer-wrap ═════ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="tag" id="heroTag"><span class="dot" aria-hidden="true"></span><span data-tag-text>וובינר לייב בזום · ללא עלות</span></p>
+          <h1><span class="l1">דירות חדשות באכזיב.</span> <span class="l2">ליד הים.</span></h1>
+          <p class="when" id="heroWhen">יום שלישי · <b class="ltr">29.12.2026</b> · <span class="ltr">20:00</span></p>
+          <div class="offer-wrap">
+            <div class="offer-card">
+              <div>
+                <span class="lbl">3 חדרים החל מ-</span>
+                <span class="val"><span class="num ltr">1.49</span><span class="unit">מיליון ש״ח</span></span>
+              </div>
+              <div>
+                <span class="lbl">תנאי תשלום</span>
+                <span class="val"><span class="num ltr">10/90</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- אזור הפעולה של גרסה ב: כפתור שמגליל לטופס -->
+        <div class="action">
+          <a class="btn block" href="#register" data-cta="hero">שריינו לי מקום</a>
+          <p class="assure">ללא עלות וללא התחייבות</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════ 2. ההצעה: 10/90 ═════ -->
+    <section class="block s-offer" id="offer">
+      <div class="narrow">
+        <div class="sec-head reveal">
+          <span class="kicker">ההצעה</span>
+          <h2>רוב התשלום, רק במסירה.</h2>
+        </div>
+        <div class="terms-card reveal">
+          <!-- [לאישור טום] הנוסח המדויק של 10/90, והאם יש הצמדה -->
+          <p class="terms-lead"><span class="ltr">10/90</span> הוא לוח התשלומים:</p>
+          <div class="ratio">
+            <div><span class="pct ltr">10%</span><span class="cap">מהמחיר בחתימה על החוזה</span></div>
+            <div><span class="pct ltr">90%</span><span class="cap">במסירת הדירה</span></div>
+          </div>
+          <div class="ratio-bar" aria-hidden="true"><i></i></div>
+          <div class="terms-notes">
+            <!-- [לאישור טום] האם התנאים פתוחים גם למי שאינו חבר קהילה -->
+            <p>התנאים סוכמו לקהילת שווים יותר.</p>
+            <p id="notesWebinar">את לוח התשלומים המלא נציג בוובינר.</p>
+            <!-- כבוי עד אישור טום: <p>המחיר שפורסם לציבור: 1,650,000 ₪ (כלכליסט, 26.8.2026).</p> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════ 3. הפרויקט והמיקום ═════ -->
+    <section class="block" id="place">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">הפרויקט והמיקום</span>
+          <h2><span>צפון נהריה.</span> <span>ליד הים והשמורה.</span></h2>
+        </div>
+        <ul class="tiles">
+          <li class="tile reveal"><span class="main"><span class="n">כ-400</span> מטר</span><span class="sub">מהים, בקו אווירי</span></li>
+          <li class="tile reveal"><span class="main word">פארק אכזיב</span><span class="sub">ושמורת הטבע, בסמוך</span></li>
+          <!-- [לאישור טום] 378 דירות: לאמת מול אפי קפיטל -->
+          <li class="tile reveal"><span class="main"><span class="n">5</span> מגדלי בוטיק</span><span class="sub">378 דירות</span></li>
+          <li class="tile reveal"><span class="main"><span class="n">3 עד 6</span> חדרים</span><span class="sub">כולל דירות גן ופנטהאוז</span></li>
+        </ul>
+        <!-- מקום שמור 2: גלריית הדמיות מעל המפה, רק אחרי אישור. כרגע לא קיים בדף -->
+        <div class="place-grid">
+          <div class="facts reveal">
+            <p>תוכנית השכונה אושרה בוועדה המחוזית צפון ב-2023.</p>
+            <p>כ-10 דקות נסיעה ממרכז נהריה.</p>
+          </div>
+          <figure class="map-fig reveal">
+            <div class="map" role="img" aria-label="מפה סכמטית של צפון נהריה: הים, שמורת אכזיב, מיקום הפרויקט ומרכז העיר.">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M20 3 L62 3 C68 10 67 26 59 31 C50 36 40 34 20 34 Z" fill="#3c4f1e" fill-opacity=".14" />
+                <path d="M0 0 L33 0 C37 12 30 22 33 34 C36 46 31 58 34 70 C37 82 33 92 36 100 L0 100 Z" fill="#cfdbe7" />
+                <g fill="none" stroke="#1c2a3a" stroke-linecap="round" vector-effect="non-scaling-stroke">
+                  <path d="M6 30 C10 28 13 32 17 30" stroke-opacity=".14" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+                  <path d="M10 72 C14 70 17 74 21 72" stroke-opacity=".14" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+                  <path d="M76 0 C73 30 78 62 82 100" stroke-opacity=".16" stroke-width="2" vector-effect="non-scaling-stroke" />
+                  <path d="M44 46 L33 46" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" />
+                </g>
+              </svg>
+              <span class="pin project" style="left:46%;top:46%"></span>
+              <span class="pin city" style="left:66%;top:80%"></span>
+              <span class="lab sea" aria-hidden="true">הים</span>
+              <span class="lab reserve" aria-hidden="true">שמורת אכזיב</span>
+              <span class="lab project" aria-hidden="true">הפרויקט</span>
+              <span class="lab city" aria-hidden="true">מרכז נהריה</span>
+              <span class="lab dist" aria-hidden="true">כ-400 מ׳</span>
+            </div>
+            <figcaption>מפה סכמטית, לא בקנה מידה.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════ 4. מה יהיה בוובינר ═════ -->
+    <section class="block band" id="webinar">
+      <div class="narrow">
+        <div class="sec-head reveal">
+          <span class="kicker">מה יהיה בוובינר</span>
+          <h2><span>שעה אחת.</span> <span>כל המספרים.</span></h2>
+        </div>
+        <ul class="checks">
+          <!-- [לאישור טום] משך הוובינר: שעה -->
+          <li class="reveal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>שעה אחת, לייב.</span></li>
+          <li class="reveal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>המחירון, לוח התשלומים ושלבי הפרויקט.</span></li>
+          <li class="reveal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>שאלות בלייב. מי שרוצה, מתאם פגישה אחרי.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═════ 5. סגירה וטופס ═════ -->
+    <section class="block s-form" id="register">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="formTitle">שריינו מקום לוובינר.</h2>
+          <p id="formIntro" hidden></p>
+        </div>
+
+        <!-- FORM-SLOT: כאן נכנס הטופס המחובר שנבנה בגרסה א (פילאאוט).
+             עד אז: טופס במצב בדיקה, לא שולח. שמות השדות: full_name, phone.
+             שדות נסתרים שעוברים עם כל ליד: variant, lead_type (webinar / next_webinar), utm_source, utm_campaign, utm_content. -->
+        <div class="form-card" id="formCard">
+          <form id="leadForm" method="post" action="#" novalidate data-test-mode="true" aria-labelledby="formTitle">
+            <div class="field">
+              <label for="f-name">שם מלא</label>
+              <input id="f-name" name="full_name" type="text" autocomplete="name" enterkeyhint="next" required aria-describedby="e-name" />
+              <span class="err" id="e-name"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">טלפון נייד</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required aria-describedby="e-phone h-phone" />
+              <span class="help" id="h-phone">לכאן יישלח האישור בוואטסאפ</span>
+              <span class="err" id="e-phone"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">מייל</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required dir="ltr" aria-describedby="e-email h-email" />
+              <span class="help" id="h-email">לכאן יישלח קישור הזום</span>
+              <span class="err" id="e-email"></span>
+            </div>
+            <input type="hidden" name="variant" value="b" />
+            <input type="hidden" name="lead_type" value="webinar" />
+            <input type="hidden" name="utm_source" />
+            <input type="hidden" name="utm_campaign" />
+            <input type="hidden" name="utm_content" />
+            <label class="optin" id="optinWrap"><input type="checkbox" id="f-optin" name="optin" required /><span>אני מאשר/ת לקבל מ״שווים יותר״ תזכורות, עדכונים, הטבות ותוכן שיווקי בדוא״ל, במסרונים וב־WhatsApp. ניתן להסיר את ההסכמה בכל עת.</span></label>
+            <p class="form-msg" id="formMsg" role="alert" tabindex="-1"></p>
+            <button class="btn block" type="submit">שריינו לי מקום</button>
+            <div class="form-fallback" id="formFallback" hidden>
+              <a class="btn btn-second block" href="https://wa.me/972587929195" target="_blank" rel="noopener">לדבר איתנו בוואטסאפ</a>
+            </div>
+            <noscript><div class="form-fallback"><a class="btn btn-second block" href="https://wa.me/972587929195" target="_blank" rel="noopener">לדבר איתנו בוואטסאפ</a></div></noscript>
+            <p class="assure">ללא עלות וללא התחייבות</p>
+            <p class="consent" id="consentLine">בשליחה אתם מאשרים לשווים יותר לחזור אליכם בנושא הוובינר והפרויקט, לפי <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ו<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
+          </form>
+          <div class="success" id="formSuccess" hidden>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></div>
+            <h3 id="successTitle" tabindex="-1">נרשמתם לוובינר.</h3>
+            <p id="successBody">אישור עם כל הפרטים בדרך אליכם בוואטסאפ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img class="logo" src="assets/logo-144.jpg" alt="שווים יותר" width="48" height="48" loading="lazy" />
+      <p>המידע בדף להמחשה בלבד ואינו ייעוץ השקעות. רק חוזה חתום מחייב.</p>
+      <nav class="legal-nav" aria-label="מסמכים ויצירת קשר">
+        <a href="terms.html">תנאי שימוש</a>
+        <a href="privacy.html">מדיניות פרטיות</a>
+        <a href="accessibility.html">הצהרת נגישות</a>
+        <a href="https://wa.me/972587929195" target="_blank" rel="noopener">וואטסאפ <span class="ltr">058-792-9195</span></a>
+      </nav>
+      <p>שווים יותר ר.מ.י.ד בע״מ · 2026</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true"><a class="btn block" href="#register" data-cta="sticky" tabindex="-1">שריינו לי מקום</a></div>
+
+  <script>
+  (function () {
+    "use strict";
+    // ═════ CONFIG ═════
+    var CONFIG = {
+      PAGE_ID: "achziv",
+      VARIANT: "b",
+      PRODUCT_NAME: "וובינר אכזיב 29.12",
+      DEFAULT_SOURCE: "ACHZIV-WEBINAR",
+      TEST_MODE: false,                         // true = הטופס לא שולח, בלי פיקסל ובלי אנליטיקס. טום אישר חיבור 10/12/2026
+      LEAD_ENDPOINT: "https://hook.eu2.make.com/yyn9s5dy4iajq1ebx59ru0vxr2ik1bnu", // מייק: "דף נחיתה אכזיב → הרשמה כמו טופס ב"
+      TIMEOUT_MS: 15000,
+      // נתונים שמחכים לאישור טום. כל עוד הרשימה לא ריקה, הדף נשאר במצב בדיקה גם אם TEST_MODE כובה
+      PENDING_APPROVALS: ["מחיר 1.49", "נוסח 10/90", "תנאים לקהילה", "378 דירות", "משך הוובינר", "שורת ההסכמה"],
+      WHATSAPP_NUMBER: "972587929195",
+      GA4_ID: "G-NR923MZ0BW",
+      CLOSE_AT: "2026-12-29T20:00:00+02:00"     // אחרי זה: "הוובינר הסתיים" + השארת פרטים לוובינר הבא
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+    var qs; try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function () { return null; } }; }
+    var preview = isLocal ? (qs.get("state") || "") : "";   // בדיקה מקומית בלבד: ?state=success|returning|error|sending|closed
+
+    if (CONFIG.PENDING_APPROVALS.length) CONFIG.TEST_MODE = true;
+    if (CONFIG.TEST_MODE) $("testStrip").hidden = false;
+
+    // ═════ מדידה: רק כשהדף חי ═════
+    function track(name, params) { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {} }
+    if (!CONFIG.TEST_MODE && !isLocal) {
+      if (CONFIG.GA4_ID) {
+        var g = document.createElement("script");
+        g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.GA4_ID);
+        document.head.appendChild(g);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date()); window.gtag("config", CONFIG.GA4_ID);
+      }
+      var px = document.createElement("script");
+      px.src = "meta-pixel.js?v=20261208"; px.defer = true; px.setAttribute("data-page", CONFIG.PAGE_ID);
+      document.body.appendChild(px);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-cta]");
+      if (!a) return;
+      track("cta_click", { location: a.getAttribute("data-cta"), variant: CONFIG.VARIANT });
+      // אחרי הגלילה לטופס: הסמן כבר בשדה השם
+      var fn = document.getElementById("f-name"), lf = document.getElementById("leadForm");
+      if (fn && lf && !lf.hidden && a.getAttribute("href") === "#register") setTimeout(function () { try { fn.focus({ preventScroll: true }); } catch (x) {} }, 600);
+    });
+
+    // ═════ הופעה בגלילה: threshold 0 + רשת ביטחון ═════
+    window.__revealOk = true;
+    var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    var bar = document.querySelector(".ratio-bar");
+    function show(el) { el.classList.add("in"); if (bar && el.contains(bar)) bar.classList.add("in"); }
+    function sweep() {
+      var vh = window.innerHeight;
+      reveals = reveals.filter(function (el) { if (el.getBoundingClientRect().top < vh) { show(el); return false; } return true; });
+      if (!reveals.length) window.removeEventListener("scroll", sweep);
+    }
+    if (preview || qs.get("static") === "1") { reveals.forEach(show); reveals = []; }
+    else if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+      }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+      var seen = [], counts = [];
+      reveals.forEach(function (el) {
+        var par = el.parentElement, k = seen.indexOf(par); if (k < 0) { k = seen.push(par) - 1; counts[k] = 0; }
+        el.style.transitionDelay = Math.min(counts[k]++, 2) * 80 + "ms";
+        io.observe(el);
+      });
+      setTimeout(sweep, 1500);
+      window.addEventListener("scroll", sweep, { passive: true });
+    } else { reveals.forEach(show); }
+
+    // ═════ כפתור צף: אחרי הפתיחה, נעלם כשהטופס במסך ═════
+    var sticky = $("stickyCta"), hero = document.querySelector("#hero .action") || $("hero"), reg = $("register");
+    if ("IntersectionObserver" in window) {
+      var heroOut = false, regIn = false;
+      var upd = function () {
+        var on = heroOut && !regIn;
+        sticky.classList.toggle("show", on);
+        sticky.setAttribute("aria-hidden", on ? "false" : "true");
+        sticky.querySelector("a").tabIndex = on ? 0 : -1;
+      };
+      new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
+      // הטופס במסך, או שכבר עברו אותו (פוטר): הכפתור הצף לא חוזר
+      new IntersectionObserver(function (e) { regIn = e[0].isIntersecting || e[0].boundingClientRect.top < 0; upd(); }, { threshold: 0 }).observe($("formCard"));
+    }
+
+    // מכאן: הטופס. עטוף כדי שתקלה בו (או החלפתו בטופס המחובר) לא תשאיר את הדף בלי אנימציות ובלי כפתור צף
+    try {
+    // ═════ ייחוס: נכנס לשדות הנסתרים ═════
+    var form = $("leadForm");
+    var pick = function (k) { return (qs.get(k) || "").slice(0, 80); };
+    form.elements.utm_source.value = pick("utm_source") || CONFIG.DEFAULT_SOURCE;
+    form.elements.utm_campaign.value = pick("utm_campaign");
+    form.elements.utm_content.value = pick("utm_content");
+
+    // ═════ מצב "הוובינר הסתיים" ═════
+    var closed = preview === "closed" || Date.now() >= Date.parse(CONFIG.CLOSE_AT);
+    var successCopy = ["נרשמתם לוובינר.", "אישור עם כל הפרטים בדרך אליכם בוואטסאפ."];
+    if (closed) {
+      var tag = $("heroTag");
+      tag.querySelector("[data-tag-text]").textContent = "הוובינר הסתיים";
+      tag.style.color = "var(--text-soft)";
+      tag.querySelector(".dot").style.background = "var(--text-soft)";
+      $("heroWhen").hidden = true;
+      $("webinar").hidden = true;
+      $("notesWebinar").hidden = true;
+      form.elements.lead_type.value = "next_webinar";
+      $("formTitle").textContent = "הוובינר על אכזיב הסתיים.";
+      var intro = $("formIntro");
+      intro.textContent = "תודה לכל מי שהשתתף. השאירו פרטים ונעדכן אתכם כשייפתח הוובינר הבא.";
+      intro.style.cssText = "margin-top:12px;max-width:40ch;color:var(--text-soft)"; intro.hidden = false;
+      $("h-phone").textContent = "לכאן יישלח העדכון בוואטסאפ";
+      document.querySelectorAll("[data-cta], #leadForm button[type=submit]").forEach(function (b) { b.textContent = "עדכנו אותי על הוובינר הבא"; });
+      document.querySelectorAll(".assure").forEach(function (p) { p.hidden = true; });
+      $("consentLine").firstChild.textContent = "בשליחה אתם מאשרים לשווים יותר לעדכן אתכם על הוובינר הבא, לפי ";
+      successCopy = ["קיבלנו.", "נעדכן אתכם בוואטסאפ כשייפתח הוובינר הבא."];
+    }
+
+    // ═════ טופס (מצב בדיקה: אימות והודעות בלבד, בלי שליחה) ═════
+    var card = $("formCard"), success = $("formSuccess"), msg = $("formMsg"), fallback = $("formFallback");
+    var btn = form.querySelector("button[type=submit]");
+    var btnText = btn.textContent;
+    var DONE_KEY = "sy_done_" + CONFIG.PAGE_ID;
+    var busy = false, started = false;
+
+    function showSuccess(instant, returning) {
+      card.style.minHeight = card.offsetHeight + "px";      // אותו גובה, בלי קפיצה
+      $("successTitle").textContent = successCopy[0];
+      $("successBody").textContent = returning && !closed ? "האישור נשלח אליכם בוואטסאפ." : successCopy[1];
+      form.hidden = true; success.hidden = false;
+      success.classList.toggle("instant", !!instant);
+      // מי שכבר נרשם לא צריך עוד כפתורי הרשמה
+      // הכפתורים מעל לא נעלמים (מניעת קפיצה בגלילה), רק לא נגישים ולא נראים
+      document.querySelectorAll(".topbar .btn, .action").forEach(function (el) { el.style.visibility = "hidden"; });
+      sticky.hidden = true;
+      if (!instant) { try { $("successTitle").focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function setErr(input, text) {
+      var f = input.closest(".field"), e = f.querySelector(".err");
+      f.classList.toggle("bad", !!text);
+      input.setAttribute("aria-invalid", text ? "true" : "false");
+      e.textContent = text || "";
+    }
+    function sendFailed() {
+      busy = false; btn.disabled = false; btn.textContent = btnText; form.removeAttribute("aria-busy");
+      msg.textContent = "משהו השתבש בשליחה. נסו שוב, או שלחו לנו את הפרטים בוואטסאפ ונטפל בזה.";
+      fallback.hidden = false;
+      try { msg.focus({ preventScroll: true }); } catch (e) {}
+    }
+    form.addEventListener("input", function (e) {
+      if (!started) { started = true; track("form_start", { variant: CONFIG.VARIANT }); }
+      if (e.target.closest(".field.bad")) setErr(e.target, "");
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      msg.textContent = ""; fallback.hidden = true;
+      var name = form.elements.full_name, phone = form.elements.phone, email = form.elements.email;
+      var p = phone.value.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0]/g, "").trim().replace(/[\s\-().]/g, "").replace(/^(\+|00)?972/, "0");
+      var nameOk = name.value.trim().length >= 2;
+      var phoneOk = /^05\d{8}$/.test(p);
+      setErr(name, nameOk ? "" : "איך קוראים לכם? שם מלא בבקשה");
+      setErr(phone, phoneOk ? "" : "המספר לא נראה תקין. לדוגמה: 050-1234567");
+      var em = email.value.trim(), emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
+      setErr(email, emailOk ? "" : "המייל לא נראה תקין. לדוגמה: name@gmail.com");
+      if (!nameOk) { name.focus(); return; }
+      if (!phoneOk) { phone.focus(); return; }
+      if (!emailOk) { email.focus(); return; }
+      var optEl = $("f-optin"); if (!optEl.checked) { $("optinWrap").classList.add("bad"); msg.textContent = "כדי להירשם צריך לסמן את אישור קבלת העדכונים."; optEl.focus(); return; }
+      $("optinWrap").classList.remove("bad");
+
+      busy = true; btn.disabled = true; btn.textContent = "שולחים…"; form.setAttribute("aria-busy", "true");
+      if (CONFIG.TEST_MODE) {
+        // מצב בדיקה: שום דבר לא יוצא מהדפדפן
+        if (isLocal) console.info("[בדיקה] הפרטים לא נשלחו:", { full_name: name.value.trim(), phone: p, variant: form.elements.variant.value, utm_source: form.elements.utm_source.value, utm_campaign: form.elements.utm_campaign.value, utm_content: form.elements.utm_content.value });
+        setTimeout(function () { busy = false; showSuccess(false, false); }, 500);
+        return;
+      }
+      // אותו מבנה שטופס ב' בפילאאוט שולח למייק (זום, פיירברי, אישור בוואטסאפ)
+      var full = name.value.trim().replace(/\s+/g, " "), fe = form.elements;
+      var med = ["b", String(fe.utm_campaign.value || "").slice(0, 24), String(fe.utm_content.value || "").slice(0, 24)].join("|");
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CONFIG.TIMEOUT_MS);
+      fetch(CONFIG.LEAD_ENDPOINT, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({
+          answers: { fbf9: full.split(" ")[0], kqku: full.split(" ").slice(1).join(" "), "993u": p, dJTL: em },
+          urlParams: { source: fe.utm_source.value || "ACHZIV-WEBINAR", medium: med },
+          meta: { optin: "1", page: CONFIG.PAGE_ID, variant: "b", lead_type: fe.lead_type.value, landing_page: location.href.slice(0, 500) }
+        })
+      }).then(function (res) {
+        clearTimeout(timer);
+        if (res.status !== 200) throw new Error("http " + res.status);
+        busy = false; form.removeAttribute("aria-busy");
+        try { localStorage.setItem(DONE_KEY, "1"); } catch (e2) {}
+        showSuccess(false, false);
+        track("generate_lead", { variant: CONFIG.VARIANT });
+      }).catch(function () { clearTimeout(timer); sendFailed(); });
+    });
+
+    // חזרה לדף אחרי הרשמה: הודעת ההצלחה מיד (נשמר רק כשהטופס המחובר רושם הצלחה אמיתית)
+    var returning = false;
+    try { returning = !CONFIG.TEST_MODE && localStorage.getItem(DONE_KEY) === "1"; } catch (e) {}
+    if (returning || preview === "returning") showSuccess(true, true);
+    if (preview === "success") showSuccess(true, false);
+    if (preview === "sending") { btn.disabled = true; btn.textContent = "שולחים…"; }
+    if (preview === "error") sendFailed();
+    if (preview === "invalid") { setErr(form.elements.full_name, "איך קוראים לכם? שם מלא בבקשה"); setErr(form.elements.phone, "המספר לא נראה תקין. לדוגמה: 050-1234567"); }
+
+    } catch (err) { if (isLocal) console.error(err); }
+  })();
+  </script>
+</body>
+</html>

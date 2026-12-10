@@ -1,0 +1,460 @@
+<!doctype html>
+<!--
+  וובינר אכזיב · גרסה א (הרשמה לוובינר: שם, טלפון, מייל) בעיצוב של גרסה ד.
+  נבנה מהקוד של d/index.html לבקשת טום (09.12). המלל של גרסה א.
+  data-style="1" חוף סלעי (index-d1.html), data-style="2" רחפן (index-d2.html). אותו קוד בשני הקבצים.
+  מצב בדיקה: CONFIG.TEST_MODE = true. שום דבר לא נשלח ושום דבר לא מחובר.
+-->
+<html lang="he" dir="rtl" data-variant="a" data-style="1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>וובינר אכזיב נהריה · דירות חדשות ליד הים · שווים יותר</title>
+  <meta name="description" content="וובינר לייב בזום, ללא עלות, על הדירות החדשות באכזיב, נהריה. יום שלישי 29.12.2026 ב-20:00." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://shavimyoter2024-a11y.github.io/achziv/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:title" content="דירות חדשות באכזיב. ליד הים." />
+  <meta property="og:description" content="וובינר לייב בזום, ללא עלות. יום שלישי 29.12.2026 ב-20:00." />
+  <meta property="og:image" content="https://shavimyoter2024-a11y.github.io/achziv/assets/og.jpg" />
+  <meta property="og:url" content="https://shavimyoter2024-a11y.github.io/achziv/" />
+  <link rel="icon" href="assets/logo-d.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ═════ טוקנים: לפי מוקאפ שטום בחר (תמונת ים מלאה, צבעים חמים) ═════ */
+    :root {
+      --text: #1c2a3a; --soft: #3d4b59; --surface: #ffffff; --line: rgba(28,42,58,.12);
+      --field-border: #7c8896; --danger: #a03a26; --brand: #3c4f1e;
+      --accent: #e8bd57; --accent-hover: #f1cf7c; --accent-ink: #241c00;
+      --f-display: "Heebo","Assistant",system-ui,sans-serif;
+      --f-body: "Assistant","Heebo",system-ui,"Segoe UI",sans-serif;
+      --field-h: 52px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #fff; color: var(--text); font: 400 17px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
+    [hidden] { display: none !important; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, p { margin: 0; }
+    .wrap { width: min(520px, calc(100% - 40px)); margin-inline: auto; }
+    .skip { position: absolute; inset-inline-start: 16px; top: -80px; z-index: 50; background: var(--text); color: #fff; padding: 8px 16px; border-radius: 8px; }
+    .skip:focus { top: 16px; }
+    :focus-visible { outline: 3px solid #8a6513; outline-offset: 2px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
+    /* ═════ מסך הפתיחה: תמונה מלאה ═════ */
+    main { flex: 1; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+    .hero { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+    .hero-in { position: relative; flex: 1; display: flex; flex-direction: column; padding: 14px 0 40px; }
+    .test-pill { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 12px/20px var(--f-body); }
+    .logo-tile { align-self: center; width: 52px; height: 52px; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.15); display: grid; place-items: center; overflow: hidden; }
+    .logo-tile img { width: 48px; height: 48px; }
+    .tag { margin-top: 10px; text-align: center; font: 500 14px/20px var(--f-body); }
+    h1 { margin-top: 2px; text-align: center; font: 500 34px/38px var(--f-display); letter-spacing: -.015em; }
+    h1 span { display: block; } h1 .strong { font-weight: 600; }
+    .sub { margin-top: 6px; text-align: center; font: 500 17px/23px var(--f-body); text-wrap: balance; }
+    .when { margin-top: 4px; text-align: center; font: 500 16px/22px var(--f-body); }
+    .when.is-closed { display: none; }
+    .nums { margin-top: 14px; display: grid; grid-template-columns: 58fr 42fr; text-align: center; }
+    .nums > div { padding: 2px 6px; min-width: 0; }
+    .nums > div + div { border-inline-start: 1px solid rgba(28,42,58,.3); }
+    .nums .lbl { display: block; font: 500 14px/18px var(--f-body); }
+    .nums .val { font: 800 42px/44px var(--f-display); letter-spacing: -.01em; white-space: nowrap; }
+    .nums .unit { font: 500 15px var(--f-body); margin-inline-start: 4px; }
+    .credit { position: absolute; z-index: 2; right: 10px; bottom: 8px; padding: 4px 8px; border-radius: 6px; background: rgba(0,0,0,.45); color: #fff; font: 400 12px/15px var(--f-body); }
+
+    /* ═════ כרטיס הפעולה ═════ */
+    .action { margin-top: auto; padding-top: 18px; }
+    .panel { background: rgba(255,255,255,.96); border-radius: 16px; padding: 12px 14px 10px; box-shadow: 0 14px 34px rgba(20,30,40,.28); }
+    .field + .field { margin-top: 8px; }
+    .field-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .field label { font: 500 14px/20px var(--f-body); }
+    .field .hint { color: var(--soft); font: 400 13px/20px var(--f-body); }
+    .field input { display: block; width: 100%; height: var(--field-h); padding: 0 14px; border: 1.5px solid var(--field-border); border-radius: 12px; background: #fff; color: var(--text); font: 400 17px var(--f-body); text-align: right; transition: border-color .15s, box-shadow .15s; }
+    .field input[type="tel"] { direction: ltr; text-align: right; }
+    .field input:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 1px var(--text), 0 0 0 4px rgba(28,42,58,.18); }
+    .field.bad input { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+    .field .err { margin-top: 4px; color: var(--danger); font: 600 13px/18px var(--f-body); }
+    .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+    .send-err:focus { outline: none; }
+    .send-err { margin-top: 10px; color: var(--danger); font: 600 14px/20px var(--f-body); text-align: center; }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; margin-top: 12px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 12px rgba(0,0,0,.16); font: 700 19px/1.2 var(--f-display); text-decoration: none; cursor: pointer; transition: background .15s, transform .12s ease-out; }
+    .btn:focus-visible { outline-color: #1c2a3a; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn[disabled] { opacity: .8; cursor: wait; }
+    .btn[disabled]::after { content: ""; width: 16px; height: 16px; margin-inline-start: 10px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-second { height: 52px; background: #fff; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); font-size: 17px; }
+    .btn-second:hover { background: #f4f7fa; }
+    .note { margin-top: 8px; text-align: center; color: var(--soft); font: 400 13px/18px var(--f-body); text-wrap: balance; }
+    .note a { text-underline-offset: 2px; }
+    .done { display: grid; place-content: center; justify-items: center; text-align: center; padding: 12px 0; animation: fade .2s ease-out both; }
+    .done.instant { animation: none; }
+    .done:focus { outline: none; }
+    .done-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; }
+    .done h2 { margin-top: 10px; font: 600 22px/1.25 var(--f-display); }
+    .done p { margin-top: 4px; font: 400 17px/1.5 var(--f-body); max-width: 34ch; text-wrap: balance; }
+    .done .btn-cal { width: auto; min-width: 240px; margin-top: 14px; padding: 0 24px; }
+    .done .test-note { margin-top: 10px; color: var(--soft); font-size: 13px; }
+    @keyframes fade { from { opacity: 0; } }
+
+    /* ═════ סגנון 1: חוף סלעי ═════ */
+    [data-style="1"] .hero { background: #8bb9e6 url(assets/bg-1.jpg) center 46% / cover no-repeat; }
+    [data-style="1"] .hero::before { background: linear-gradient(180deg, rgba(233,241,248,.7) 0%, rgba(233,241,248,.35) 36%, rgba(233,241,248,0) 48%); }
+    /* ═════ סגנון 2: רחפן, חול וים ═════ */
+    [data-style="2"] .hero { background: #eecaa7 url(assets/bg-2.jpg) center bottom / auto 125% no-repeat; }
+    [data-style="2"] .hero::before { inset: 0 0 auto 0; height: 45%; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.12) 70%, rgba(255,255,255,0)); }
+    [data-style="2"] .nums .lbl { color: #2b3947; }
+
+    /* ═════ פוטר ═════ */
+    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 24px 0 32px; text-align: center; color: var(--soft); font: 400 13px/20px var(--f-body); }
+    footer p { max-width: 560px; margin-inline: auto; }
+    .legal-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 4px 0; }
+    .legal-nav a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; text-underline-offset: 2px; }
+
+    /* ═════ טלפון: שלושה שדות, מצמצמים מעט כדי שהכפתור יישאר במסך (לפני כלל הטלפון הנמוך, כדי שהוא ידרוס) ═════ */
+    @media (max-width: 759px) {
+      .hero-in { padding-bottom: 36px; } .nums { margin-top: 10px; } .action { padding-top: 14px; } .field + .field { margin-top: 6px; } :root { --field-h: 48px; }
+      .sub { font-size: 16px; font-weight: 400; color: var(--soft); }
+      .field .err { margin-top: 2px; font-size: 12px; line-height: 16px; }
+      .credit { bottom: 4px; font-size: 11px; line-height: 14px; }
+      .has-err .sub { display: none; }
+    }
+    /* ═════ טלפון נמוך / דפדפן פנימי עם סרגלים ═════ */
+    @media (max-height: 620px) and (max-width: 759px) {
+      .hero-in { padding: 8px 0 30px; } .field + .field { margin-top: 6px; }
+      .logo-tile { width: 44px; height: 44px; } .logo-tile img { width: 40px; height: 40px; }
+      .tag { margin-top: 4px; } h1 { font-size: 28px; line-height: 32px; } .sub { display: none; }
+      .nums { margin-top: 8px; } .nums .val { font-size: 34px; line-height: 36px; }
+      [data-style="1"] .hero::before { background: linear-gradient(180deg, rgba(233,241,248,.72) 0%, rgba(233,241,248,.4) 46%, rgba(233,241,248,0) 60%); }
+      .action { padding-top: 10px; } .field + .field { margin-top: 6px; } :root { --field-h: 46px; } .btn { height: 50px; margin-top: 10px; }
+    }
+    @media (max-width: 380px) { .field .hint { font-size: 12px; } }
+    @media (max-width: 340px) { .nums .val { font-size: 34px; } h1 { font-size: 30px; } }
+
+    /* באנר העוגיות (meta-pixel.js) יושב בתוך הדף אחרי מסך הפתיחה, כדי לא לכסות את הכפתור */
+    @media (max-width: 959px) {
+      main { order: 1; } footer { order: 3; }
+      #sy-consent { order: 2; position: static !important; width: auto !important; max-width: none !important; margin: 0 !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    }
+
+    /* ═════ מחשב: עמודה אחת ממורכזת מעל תמונה מלאה ═════ */
+    @media (min-width: 760px) {
+      .hero-in { justify-content: center; padding: 28px 0 40px; }
+      h1 { font-size: 52px; line-height: 56px; }
+      .sub { font-size: 19px; line-height: 26px; }
+      .nums .val { font-size: 60px; line-height: 62px; }
+      .action { margin-top: 24px; padding-top: 0; }
+      [data-style="1"] .hero { background-position: 30% 12%; }
+      [data-style="1"] .hero::before { background: linear-gradient(180deg, rgba(233,241,248,.75) 0%, rgba(233,241,248,.55) 40%, rgba(233,241,248,0) 62%); }
+      [data-style="2"] .hero { background-size: cover; background-position: center 55%; }
+      footer { padding: 16px 0 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .done, .btn[disabled]::after { animation: none; } .btn, .field input { transition: none; } }
+    .optin { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 12px; font: 500 13px/19px var(--f-body); text-align: right; cursor: pointer; }
+    .optin input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: #1c2a3a; }
+    .optin.bad span { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <span class="test-pill" id="testPill" hidden>מצב בדיקה</span>
+      <div class="wrap hero-in">
+
+        <!-- ═════ בלוק הפתיחה המשותף: אותו נוסח בכל הגרסאות ═════ -->
+        <div class="logo-tile"><img src="assets/logo-d.jpg" alt="שווים יותר" width="48" height="48" /></div>
+        <p class="tag" id="tag">וובינר לייב בזום</p>
+        <h1><span>דירות חדשות באכזיב.</span><span class="strong">ליד הים.</span></h1>
+        <p class="sub" id="sub">מחירים, מפרט ותנאי תשלום מהיזם, בשידור חי.</p>
+        <p class="when" id="when">יום שלישי · <span class="num">29.12</span> · <span class="num">20:00</span></p>
+        <div class="nums">
+          <div><span class="lbl">3 חדרים החל מ-</span><span class="val"><span class="num">1.49</span><span class="unit">מיליון ש״ח</span></span></div>
+          <div><span class="lbl">תנאי תשלום</span><span class="val"><span class="num">10/90</span></span></div>
+        </div>
+
+        <!-- ═════ אזור הפעולה: גרסה א, הרשמה לוובינר ═════ -->
+        <div class="action" id="action">
+          <div class="panel">
+          <form id="leadForm" novalidate aria-label="הרשמה לוובינר">
+            <div class="field">
+              <div class="field-top"><label for="f-name">שם מלא</label></div>
+              <input id="f-name" name="full_name" type="text" autocomplete="name" enterkeyhint="next" required aria-describedby="f-name-err" />
+              <p class="err" id="f-name-err" hidden></p>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="f-phone">טלפון נייד</label><span class="hint" id="f-phone-hint">לכאן יישלח האישור בוואטסאפ</span></div>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required aria-describedby="f-phone-hint f-phone-err" />
+              <p class="err" id="f-phone-err" hidden></p>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="f-email">מייל</label></div>
+              <input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required dir="ltr" aria-describedby="f-email-err" />
+              <p class="err" id="f-email-err" hidden></p>
+            </div>
+            <div class="hp" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+            <p class="sr" id="liveMsg" aria-live="polite"></p>
+            <p class="send-err" id="sendErr" tabindex="-1" hidden></p>
+            <label class="optin" id="optinWrap"><input type="checkbox" id="f-optin" name="optin" required /><span>אני מאשר/ת לקבל מ״שווים יותר״ תזכורות, עדכונים, הטבות ותוכן שיווקי בדוא״ל, במסרונים וב־WhatsApp. ניתן להסיר את ההסכמה בכל עת.</span></label>
+            <button class="btn" type="submit" id="submitBtn">שריינו לי מקום</button>
+            <a class="btn btn-second" id="waFallback" target="_blank" rel="noopener" hidden>לדבר איתנו בוואטסאפ</a>
+            <p class="note"><span id="assure">ללא עלות וללא התחייבות.</span> <span id="consent">בשליחה אתם מאשרים ל<span style="white-space:nowrap">שווים יותר</span> לחזור אליכם בנושא הוובינר והפרויקט, לפי <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ו<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></p>
+          </form>
+          <div class="done" id="done" hidden tabindex="-1">
+            <span class="done-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
+            <h2 id="doneTitle">נרשמתם לוובינר.</h2>
+            <p id="doneBody" aria-live="polite">אישור עם כל הפרטים בדרך אליכם בוואטסאפ.</p>
+            <a class="btn btn-second btn-cal" id="calBtn" target="_blank" rel="noopener" data-cta="add-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8%20%D7%90%D7%9B%D7%96%D7%99%D7%91%20%C2%B7%20%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%99%D7%95%D7%AA%D7%A8&amp;dates=20261229T180000Z/20261229T190000Z">שמרו את התאריך ביומן</a>
+            <p class="test-note" id="doneTest" hidden>מצב בדיקה: הפרטים לא נשלחו.</p>
+          </div>
+          </div>
+        </div>
+
+      </div>
+      <span class="credit">התמונה להמחשה בלבד</span>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>המידע בדף להמחשה בלבד ואינו ייעוץ השקעות. רק חוזה חתום מחייב.</p>
+      <nav class="legal-nav" aria-label="מסמכים ויצירת קשר">
+        <a href="terms.html">תנאי שימוש</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a>
+        <a href="https://wa.me/972587929195" rel="noopener" data-cta="footer-wa">וואטסאפ <span class="num">058-792-9195</span></a>
+      </nav>
+      <p>© שווים יותר ר.מ.י.ד בע״מ · <span class="num">2026</span></p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    // ═════ CONFIG ═════
+    var CONFIG = {
+      PAGE_ID: "achziv",
+      VARIANT: "ad1",
+      PRODUCT_NAME: "וובינר אכזיב",
+      DEFAULT_SOURCE: "ACHZIV-WEBINAR",
+      TEST_MODE: false,              // true = הטופס לא שולח כלום. טום אישר חיבור 10/12/2026
+      LEAD_ENDPOINT: "https://hook.eu2.make.com/yyn9s5dy4iajq1ebx59ru0vxr2ik1bnu", // מייק: "דף נחיתה אכזיב → הרשמה כמו טופס ב" (זום, פיירברי, מאני-צ'אט)
+      ALERT_WEBHOOK_URL: "https://hook.eu2.make.com/dkslglnu96j64jw1ufuddvviy05l5lmd", // ההתראות המשותפות של דפי הנחיתה
+      WHATSAPP_NUMBER: "972587929195",
+      GA4_ID: "G-NR923MZ0BW",
+      CLOSE_AT: "2026-12-29T20:00:00+02:00",
+      TIMEOUT_MS: 15000
+    };
+
+    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+    var qs; try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function () { return null; }, has: function () { return false; } }; }
+    var now = Date.now();
+    var preview = isLocal ? (qs.get("state") || "") : "";      // תצוגת מצבים לבדיקה מקומית בלבד
+    var closed = preview === "closed" || now >= Date.parse(CONFIG.CLOSE_AT);
+
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $("leadForm"), btn = $("submitBtn"), done = $("done"), action = $("action");
+    var nameEl = $("f-name"), phoneEl = $("f-phone"), emailEl = $("f-email"), sendErr = $("sendErr"), waFallback = $("waFallback");
+    if (CONFIG.TEST_MODE) $("testPill").hidden = false;
+
+    // ═════ מדידה: רק מחוץ למצב בדיקה ולא מקומית (אלא אם ?measure=1) ═════
+    var measure = !CONFIG.TEST_MODE && (!isLocal || qs.get("measure") === "1");
+    function track(name, section, order, extra) {
+      var p = { page_id: CONFIG.PAGE_ID, section: CONFIG.VARIANT + "-" + section, section_order: order };
+      if (extra) Object.keys(extra).forEach(function (k) { p[k] = extra[k]; });
+      try { if (window.gtag) window.gtag("event", name, p); } catch (e) {}
+    }
+    if (measure) {
+      var g = document.createElement("script");
+      g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.GA4_ID);
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date()); window.gtag("config", CONFIG.GA4_ID);
+      // פיקסל מטא + CAPI: מתרגם generate_lead לאירוע Lead עם מזהה משותף לדפדפן ולשרת
+      var mp = document.createElement("script");
+      mp.src = "meta-pixel.js"; mp.defer = true; mp.setAttribute("data-page", CONFIG.PAGE_ID);
+      document.body.appendChild(mp);
+      track("section_view", "hero", 1);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-cta]");
+      if (a) track("cta_click", a.getAttribute("data-cta"), 9);
+    });
+
+    // ═════ ייחוס: UTM מהכתובת (גם אחרי #), מגע ראשון נשמר 30 יום ═════
+    var attr = {};
+    try {
+      var hq = location.hash.split("?")[1] || "";
+      var hp = hq ? new URLSearchParams(hq) : null;
+      var pick = function (a, b) { return (qs.get(a) || (hp && hp.get(a)) || (b ? qs.get(b) : "") || "").slice(0, 100); };
+      attr = { utm_source: pick("utm_source", "source"), utm_medium: pick("utm_medium", "medium"), utm_campaign: pick("utm_campaign"),
+        utm_content: pick("utm_content"), utm_term: pick("utm_term"), ad_id: pick("ad_id"), adset_id: pick("adset_id"), campaign_id: pick("campaign_id"), fbclid: pick("fbclid").slice(0, 250) };
+      var key = "sy_first_" + CONFIG.PAGE_ID, first = null;
+      try { first = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (first && now - first.t > 30 * 864e5) first = null;
+      if (!first && attr.utm_source) { first = { s: attr.utm_source, m: attr.utm_medium, t: now }; try { localStorage.setItem(key, JSON.stringify(first)); } catch (e) {} }
+      if (!attr.utm_source && first) { attr.utm_source = first.s; attr.utm_medium = first.m; }
+    } catch (e) {}
+
+    // ═════ מצב "הוובינר הסתיים" (copy.md סעיף 7) ═════
+    if (closed) {
+      var tag = $("tag"); tag.textContent = "הוובינר על אכזיב הסתיים";
+      $("when").classList.add("is-closed"); $("sub").hidden = true;
+      $("f-phone-hint").textContent = "לכאן יישלח העדכון בוואטסאפ";
+      btn.textContent = "עדכנו אותי על הוובינר הבא";
+      form.setAttribute("aria-label", "עדכון על הוובינר הבא");
+      $("assure").textContent = "השאירו פרטים ונעדכן אתכם כשייפתח הוובינר הבא.";
+      $("consent").innerHTML = 'בשליחה אתם מאשרים ל<span style="white-space:nowrap">שווים יותר</span> לעדכן אתכם, לפי <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ו<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.';
+      $("doneBody").textContent = "נעדכן אתכם בוואטסאפ כשייפתח הוובינר הבא.";
+      $("calBtn").hidden = true;
+    }
+    var btnText = btn.textContent;
+
+    // ═════ התראה לטום כשליד לא הגיע (wiring.md סעיף 6). מקומית מושתק ═════
+    function alertTom(data, detail) {
+      if (!CONFIG.ALERT_WEBHOOK_URL || isLocal) { if (isLocal) console.warn("[alert:dev]", detail || "", data); return; }
+      var body = new URLSearchParams({ page: CONFIG.PAGE_ID + "-" + CONFIG.VARIANT, title: "ליד לא הגיע מהדף",
+        message: "גולש השאיר פרטים לחזרה בדף וובינר אכזיב והשליחה נכשלה. הוא ראה הודעת שגיאה וכפתור וואטסאפ.",
+        action: "לחזור אליו בטלפון ולצרף אותו לוובינר.", detail: String(detail || "").slice(0, 300),
+        full_name: data.name || "", phone: data.phone || "", url: location.href.slice(0, 300), time: new Date().toISOString() });
+      try { if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.ALERT_WEBHOOK_URL, body)) return; } catch (e) {}
+      try { fetch(CONFIG.ALERT_WEBHOOK_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch (e) {}
+    }
+
+    // ═════ מצבים ═════
+    var DONE_KEY = "sy_done_" + CONFIG.PAGE_ID + "_" + CONFIG.VARIANT;
+    var sent = false, busy = false, started = false;
+
+    function showDone(instant) {
+      action.style.minHeight = form.offsetHeight ? form.offsetHeight + "px" : "";
+      form.hidden = true; done.hidden = false;
+      done.classList.toggle("instant", !!instant);
+      $("doneTest").hidden = !CONFIG.TEST_MODE;
+      if (!instant) { try { done.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function setErr(input, text) {
+      var f = input.closest(".field"), e = f.querySelector(".err");
+      f.classList.toggle("bad", !!text);
+      input.setAttribute("aria-invalid", text ? "true" : "false");
+      e.textContent = text || ""; e.hidden = !text;
+    }
+    function failSend(text, data) {
+      busy = false; btn.disabled = false; btn.textContent = btnText; form.removeAttribute("aria-busy");
+      sendErr.textContent = text; sendErr.hidden = false;
+      try { sendErr.focus({ preventScroll: true }); } catch (e) {}
+      if (data) {
+        var t = "היי, ניסיתי להירשם לוובינר אכזיב ולא הצלחתי. שם: " + data.name + ", טלפון: " + data.phone;
+        waFallback.href = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(t);
+        waFallback.hidden = false;
+        try { waFallback.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+      }
+    }
+    function normPhone(raw) {       // אותו כלל כמו בשרת: נייד 05X, קווי, או 07X
+      var d = String(raw || "").replace(/\D/g, "");
+      if (d.indexOf("972") === 0) d = "0" + d.slice(3);
+      if (d && d.charAt(0) !== "0") d = "0" + d;
+      return /^0(5\d{8}|[2-489]\d{7}|7\d{8})$/.test(d) ? d : "";
+    }
+
+    // חזרה לדף אחרי השארת פרטים: מוצגת ההודעה, לא טופס ריק
+    var wasDone = false;
+    try { var dt = Number(localStorage.getItem(DONE_KEY) || 0); wasDone = dt > 0 && now - dt < 7 * 864e5; } catch (e) {}
+    if ((wasDone && !closed && !preview) || preview === "returned") {
+      $("doneTitle").textContent = "כבר נרשמתם לוובינר."; $("doneBody").textContent = "האישור נשלח אליכם בוואטסאפ.";
+      sent = true; showDone(true);
+    }
+
+    [nameEl, phoneEl, emailEl].forEach(function (el) {
+      el.addEventListener("input", function () {
+        if (!started) { started = true; track("form_start", "form", 2); }
+        if (el.getAttribute("aria-invalid") === "true") { setErr(el, ""); if (!form.querySelector('[aria-invalid="true"]')) document.documentElement.classList.remove("has-err"); }
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      if (sent) { showDone(); return; }
+      sendErr.hidden = true; waFallback.hidden = true;
+
+      var name = nameEl.value.trim().replace(/\s+/g, " ");
+      var phone = normPhone(phoneEl.value);
+      var email = emailEl.value.trim();
+      var nameBad = name.length < 2, phoneBad = !phone, emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      setErr(nameEl, nameBad ? "איך קוראים לכם? שם מלא בבקשה" : "");
+      setErr(phoneEl, phoneBad ? "המספר לא נראה תקין. לדוגמה: 050-1234567" : "");
+      setErr(emailEl, emailBad ? "המייל לא נראה תקין. לדוגמה: name@gmail.com" : "");
+      $("liveMsg").textContent = ""; document.documentElement.classList.toggle("has-err", nameBad || phoneBad || emailBad); if (nameBad || phoneBad || emailBad) { setTimeout(function () { $("liveMsg").textContent = (nameBad ? "יש לתקן את השם. " : "") + (phoneBad ? "יש לתקן את מספר הטלפון. " : "") + (emailBad ? "יש לתקן את המייל." : ""); }, 60); (nameBad ? nameEl : phoneBad ? phoneEl : emailEl).focus(); track("form_error", "form", 2); return; }
+
+      var optEl = $("f-optin"); if (!optEl.checked) { $("optinWrap").classList.add("bad"); $("liveMsg").textContent = "כדי להירשם צריך לסמן את אישור קבלת העדכונים."; optEl.focus(); track("form_error", "form", 2); return; } $("optinWrap").classList.remove("bad");
+
+      // מלכודת ספאם: השדה הנסתר נשלח לשרת כמו שהוא, והשרת הוא שמחליט (כך אדם אמיתי לא נבלע בשקט בדף)
+
+      var data = {
+        page: CONFIG.PAGE_ID, optin: "1", variant: CONFIG.VARIANT, name: name, phone: phone, email: email,
+        utm_source: attr.utm_source || CONFIG.DEFAULT_SOURCE, utm_medium: attr.utm_medium || "",
+        utm_campaign: attr.utm_campaign || "", utm_content: attr.utm_content || "", utm_term: attr.utm_term || "",
+        ad_id: attr.ad_id || "", adset_id: attr.adset_id || "", campaign_id: attr.campaign_id || "", fbclid: attr.fbclid || "",
+        landing_page: location.href.slice(0, 500), after_close: closed ? "1" : "", website: form.elements.website.value || ""
+      };
+
+      if (CONFIG.TEST_MODE) { console.info("[lead:test] מצב בדיקה, הליד לא נשלח:", data); sent = true; showDone(); return; }
+      if (!CONFIG.LEAD_ENDPOINT) {
+        failSend("הטופס עדיין לא פעיל. אפשר לשלוח לנו את הפרטים בוואטסאפ.", data);
+        alertTom(data, "אין כתובת שליחה ב-CONFIG"); return;
+      }
+
+      if (data.website) { sent = true; showDone(); return; }   // מלכודת ספאם: בוט לא נרשם לזום
+      busy = true; btn.disabled = true; btn.textContent = "רושמים…"; form.setAttribute("aria-busy", "true");
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CONFIG.TIMEOUT_MS);
+
+      fetch(CONFIG.LEAD_ENDPOINT, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        // אותו מבנה שטופס ב' בפילאאוט שולח למייק: שם פרטי, שם משפחה, טלפון, מייל + מקור ו-medium
+        body: JSON.stringify({
+          answers: { fbf9: name.split(" ")[0], kqku: name.split(" ").slice(1).join(" "), "993u": phone, dJTL: email },
+          urlParams: { source: data.utm_source, medium: data.utm_medium || [CONFIG.VARIANT, String(data.utm_campaign).slice(0, 24), String(data.utm_content).slice(0, 24)].join("|") },
+          meta: { optin: "1", page: data.page, variant: data.variant, ad_id: data.ad_id, fbclid: data.fbclid, landing_page: data.landing_page, website: data.website }
+        }), signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        // מייק עונה 200 "Accepted" כשהבקשה נכנסה לתור
+        return res.text().catch(function () { return ""; }).then(function (t) { return { status: res.status, j: { ok: res.status === 200 } }; });
+      }).then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 400 && /טלפון/.test(String(r.j.error || ""))) {      // השרת דחה את המספר
+          busy = false; btn.disabled = false; btn.textContent = btnText; form.removeAttribute("aria-busy");
+          setErr(phoneEl, "המספר לא נראה תקין. לדוגמה: 050-1234567"); phoneEl.focus(); return;
+        }
+        if (!(r.status === 200 && r.j.ok === true)) throw new Error("http " + r.status + " " + JSON.stringify(r.j).slice(0, 120));
+        busy = false; sent = true; form.removeAttribute("aria-busy");
+        try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (e2) {}
+        showDone();
+        // האירוע Lead יוצא רק כאן: אחרי שהשרת אישר שהליד נשמר. פעם אחת.
+        try { if (window.gtag && !data.website) window.gtag("event", "generate_lead", { page_id: CONFIG.PAGE_ID, section: CONFIG.VARIANT + "-success", section_order: 3 }); } catch (e3) {}
+      }).catch(function (err) {
+        clearTimeout(timer);
+        var offline = navigator.onLine === false;
+        failSend(offline ? "אין חיבור לרשת כרגע. נסו שוב בעוד רגע." : "משהו השתבש בשליחה. נסו שוב, או שלחו לנו את הפרטים בוואטסאפ ונטפל בזה.", data);
+        alertTom(data, String(err && err.message || err));
+      });
+    });
+
+    // ═════ תצוגת מצבים לבדיקה מקומית: ?state=success|error|sending|fielderr|closed|returned ═════
+    if (preview === "success") { sent = true; showDone(true); }
+    if (preview === "fielderr") { document.documentElement.classList.add("has-err"); setErr(nameEl, "איך קוראים לכם? שם מלא בבקשה"); setErr(phoneEl, "המספר לא נראה תקין. לדוגמה: 050-1234567"); setErr(emailEl, "המייל לא נראה תקין. לדוגמה: name@gmail.com"); }
+    if (preview === "error") { nameEl.value = "ישראל ישראלי"; phoneEl.value = "050-1234567"; failSend("משהו השתבש בשליחה. נסו שוב, או שלחו לנו את הפרטים בוואטסאפ ונטפל בזה.", { name: "ישראל ישראלי", phone: "0501234567" }); }
+    if (preview === "sending") { btn.disabled = true; btn.textContent = "רושמים…"; }
+  })();
+  </script>
+</body>
+</html>
