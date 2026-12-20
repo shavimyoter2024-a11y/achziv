@@ -723,7 +723,7 @@ approval.addEventListener('change',()=>{
         // אותו מבנה שטופס ב' בפילאאוט שולח למייק: שם פרטי, שם משפחה, טלפון, מייל + מקור ו-medium
         body: JSON.stringify({
           answers: { fbf9: name.split(" ")[0], kqku: name.split(" ").slice(1).join(" "), "993u": phone, dJTL: email },
-          urlParams: { source: data.utm_source, medium: [CONFIG.VARIANT, String(data.utm_campaign).slice(0, 24), String(data.utm_content).slice(0, 24)].join("|") },
+          urlParams: { source: /^(meta|facebook|fb|ig|instagram)$/i.test(String(data.utm_source||"")) ? "קמפיין פייסבוק" : (data.utm_source), medium: "דף הרשמה" }, // טום 20/12: ראשי = קמפיין פייסבוק, משני = שם הדף
           meta: { optin: optEl.checked ? "1" : "0", page: data.page, variant: data.variant, ad_id: data.ad_id, fbclid: data.fbclid, landing_page: data.landing_page, website: data.website }
         }), signal: ctrl ? ctrl.signal : undefined
       }).then(function (res) {

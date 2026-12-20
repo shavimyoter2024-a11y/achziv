@@ -656,7 +656,7 @@ d.onkeydown=e=>{if(idx>=0&&['ArrowLeft','ArrowRight'].includes(e.key))openPic((i
         method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl ? ctrl.signal : undefined,
         body: JSON.stringify({
           answers: { fbf9: full.split(" ")[0], kqku: full.split(" ").slice(1).join(" "), "993u": p, dJTL: em },
-          urlParams: { source: fe.utm_source.value || "ACHZIV-WEBINAR", medium: med },
+          urlParams: { source: /^(meta|facebook|fb|ig|instagram)$/i.test(String(fe.utm_source.value||"")) ? "קמפיין פייסבוק" : (fe.utm_source.value || "ACHZIV-WEBINAR"), medium: "דף נחיתה" }, // טום 20/12: ראשי = קמפיין פייסבוק, משני = שם הדף
           meta: { optin: "1", page: CONFIG.PAGE_ID, variant: "b", lead_type: fe.lead_type.value, landing_page: location.href.slice(0, 500) }
         })
       }).then(function (res) {

@@ -381,7 +381,7 @@
 
       var data = {
         page: CONFIG.PAGE_ID, optin: "1", variant: CONFIG.VARIANT, name: name, phone: phone,
-        utm_source: attr.utm_source || CONFIG.DEFAULT_SOURCE, utm_medium: [CONFIG.VARIANT, String(attr.utm_campaign || "").slice(0, 24), String(attr.utm_content || "").slice(0, 24)].join("|"),
+        utm_source: /^(meta|facebook|fb|ig|instagram)$/i.test(String(attr.utm_source||"")) ? "קמפיין פייסבוק" : (attr.utm_source || CONFIG.DEFAULT_SOURCE), utm_medium: "דף נציג חוזר", // טום 20/12
         utm_campaign: attr.utm_campaign || "", utm_content: attr.utm_content || "", utm_term: attr.utm_term || "",
         ad_id: attr.ad_id || "", adset_id: attr.adset_id || "", campaign_id: attr.campaign_id || "", fbclid: attr.fbclid || "",
         landing_page: location.href.slice(0, 500), after_close: closed ? "1" : "", website: form.elements.website.value || ""
