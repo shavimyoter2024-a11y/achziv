@@ -3,6 +3,7 @@
   וובינר אכזיב · גרסה ג (כפתור לקהילת הוואטסאפ של העסקה). נבנה מהעיצוב של גרסה א (חוף סלעי), 10.12.
   אין טופס. לחיצה על הכפתור נספרת בנפרד (GA4: whatsapp_join, מטא: אירוע מותאם JoinWhatsApp), לא כ-Lead.
   ההרשמה לוובינר נעשית בתוך הקהילה.
+  20/12 טום: הדף לא מוצג. הוא סופר כניסה (JoinWhatsApp) ועובר ישר לקבוצה. לראות את הדף הישן: ?stay=1
 -->
 <html lang="he" dir="rtl" data-variant="c" data-style="1">
 <head>
@@ -162,9 +163,21 @@
     .optin.bad span { color: var(--danger); }
     .c-lead { margin: 0 0 14px; font: 500 16px/24px var(--f-body); text-align: center; text-wrap: balance; }
     #joinBtn { display: flex; width: 100%; text-decoration: none; }
+    /* 20/12 טום: גרסה ג עוברת ישר לקבוצת הוואטסאפ. ?stay=1 מציג את הדף הרגיל (לבדיקה) */
+    #syGo { display: none; }
+    html.sy-go body > *:not(#syGo):not(script) { display: none !important; }
+    html.sy-go #syGo { display: flex; min-height: 100vh; min-height: 100dvh; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 24px; text-align: center; font: 600 18px/26px var(--f-body, Assistant, Arial, sans-serif); color: #1c2a3a; }
+    html.sy-go #syGo a { font-size: 15px; color: #1c2a3a; }
   </style>
+  <script>
+    (function () { try { if (new URLSearchParams(location.search).get("stay") !== "1") document.documentElement.classList.add("sy-go"); } catch (e) {} })();
+  </script>
 </head>
 <body>
+  <div id="syGo" role="status">
+    <p style="margin:0">פותחים את קבוצת הוואטסאפ של העסקה…</p>
+    <a id="syGoLink" href="https://chat.whatsapp.com/FomsbYaKGlFFL08k5PPjts" rel="noopener">לא נפתח? לחצו כאן</a>
+  </div>
   <a class="skip" href="#main">דילוג לתוכן</a>
 
   <main id="main">
@@ -236,11 +249,25 @@
     if (Date.now() >= Date.parse(CONFIG.CLOSE_AT) && $("when")) $("when").hidden = true;
     // לחיצה על הצטרפות: נספרת פעם אחת לביקור, לא כ-Lead
     var counted = false;
-    $("joinBtn").addEventListener("click", function () {
+    function countJoin() {
       if (counted) return; counted = true;
       track("whatsapp_join", "join", 2);
       try { if (window.fbq) window.fbq("trackCustom", "JoinWhatsApp", { variant: CONFIG.VARIANT }); } catch (e) {}
-    });
+      // Contact = אירוע רגיל של מטא; יוצא גם לשרת שלנו (sendBeacon), כך שנספר גם כשהדף עוזב מהר
+      try { if (window.shavimMeta) window.shavimMeta.track("Contact", { content_name: "achziv-whatsapp-group" }); } catch (e) {}
+    }
+    $("joinBtn").addEventListener("click", countJoin);
+    $("syGoLink").addEventListener("click", countJoin);
+    // 20/12 טום: מעבר אוטומטי לקבוצה. מחכים לסקריפט הפיקסל (עד 2 שניות) כדי שהכניסה תיספר, ואז עוברים
+    if (document.documentElement.classList.contains("sy-go")) {
+      var WA = $("syGoLink").href, start = Date.now(), gone = false;
+      var go = function () { if (gone) return; gone = true; location.replace(WA); };
+      var wait = function () {
+        if (window.shavimMeta || Date.now() - start > 2000) { countJoin(); setTimeout(go, 700); }
+        else setTimeout(wait, 100);
+      };
+      if (measure) wait(); else setTimeout(go, 300);
+    }
   })();
   </script>
 </body>
