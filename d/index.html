@@ -487,15 +487,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
             <p class="sr" id="liveMsg" aria-live="polite"></p>
             <p class="send-err" id="sendErr" tabindex="-1" hidden></p>
-            <label class="optin" id="optinWrap"><input type="checkbox" id="f-optin" name="optin" aria-describedby="optErr" required /><span>אני מאשר/ת קבלת דיוור שיווקי משווים יותר במייל, ב־SMS ובוואטסאפ. ניתן להסיר את ההסכמה בכל עת.</span></label><p id="optErr" role="alert" hidden>כדי להירשם יש לאשר קבלת דיוור.</p>
-            <button class="btn" type="submit" id="submitBtn">צרפו אותי לוובינר</button>
+            <input type="hidden" id="f-optin" name="optin" value="" />
+            <button class="btn" type="submit" id="submitBtn">נציג יחזור אליי</button>
             <a class="btn btn-second" id="waFallback" target="_blank" rel="noopener" hidden>לדבר איתנו בוואטסאפ</a>
-            <p class="note"><span id="assure">נציג יחזור ויצרף אתכם.</span> <span id="consent">בשליחה אתם מאשרים לנציג <span style="white-space:nowrap">שווים יותר</span> לחזור אליכם, לפי <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ו<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></p>
+            <p class="note"><span id="assure"></span> <span id="consent">בשליחה אתם מאשרים ל<span style="white-space:nowrap">שווים יותר</span> לחזור אליכם, לפי <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ו<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></p>
           </form>
           <div class="done" id="done" hidden tabindex="-1">
             <span class="done-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
             <h2 id="doneTitle">קיבלנו.</h2>
-            <p id="doneBody" aria-live="polite">נציג יחזור אליכם בהקדם ויצרף אתכם לוובינר.</p>
+            <p id="doneBody" aria-live="polite">נציג יחזור אליכם בהקדם עם כל הפרטים על הוובינר.</p>
             <a class="btn btn-second btn-cal" id="calBtn" target="_blank" rel="noopener" data-cta="add-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8%20%D7%90%D7%9B%D7%96%D7%99%D7%91%20%C2%B7%20%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%99%D7%95%D7%AA%D7%A8&amp;dates=20270103T180000Z/20270103T190000Z&amp;details=%D7%A0%D7%A6%D7%99%D7%92%20%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%99%D7%95%D7%AA%D7%A8%20%D7%99%D7%97%D7%96%D7%95%D7%A8%20%D7%90%D7%9C%D7%99%D7%9B%D7%9D%20%D7%A2%D7%9D%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%94%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%95%D7%AA.">שמרו את התאריך ביומן</a>
             <p class="test-note" id="doneTest" hidden>מצב בדיקה: הפרטים לא נשלחו.</p>
           </div>
@@ -664,7 +664,7 @@ approval.addEventListener('change',()=>{
     var wasDone = false;
     try { var dt = Number(localStorage.getItem(DONE_KEY) || 0); wasDone = dt > 0 && now - dt < 7 * 864e5; } catch (e) {}
     if ((wasDone && !closed && !preview) || preview === "returned") {
-      $("doneTitle").textContent = "כבר קיבלנו את הפרטים."; $("doneBody").textContent = "נציג יחזור אליכם בהקדם ויצרף אתכם לוובינר.";
+      $("doneTitle").textContent = "כבר קיבלנו את הפרטים."; $("doneBody").textContent = "נציג יחזור אליכם בהקדם עם כל הפרטים על הוובינר.";
       sent = true; showDone(true);
     }
 
@@ -689,7 +689,7 @@ approval.addEventListener('change',()=>{
       setErr(phoneEl, phoneBad ? "המספר לא נראה תקין. לדוגמה: 050-1234567" : "");
       $("liveMsg").textContent = ""; document.documentElement.classList.toggle("has-err", nameBad || phoneBad || emailBad); if (nameBad || phoneBad || emailBad) { setTimeout(function () { $("liveMsg").textContent = (nameBad ? "יש לתקן את השם. " : "") + (phoneBad ? "יש לתקן את מספר הטלפון. " : "") + (emailBad ? "יש לתקן את המייל." : ""); }, 60); (nameBad ? nameEl : phoneEl).focus(); track("form_error", "form", 2); return; }
 
-      var optEl = $("f-optin"); if (!optEl.checked) { $("optErr").hidden=false; optEl.setAttribute("aria-invalid","true"); $("liveMsg").textContent = "כדי להירשם צריך לסמן את אישור קבלת העדכונים."; optEl.focus(); track("form_error", "form", 2); return; } $("optinWrap").classList.remove("bad");
+      var optEl = $("f-optin");
 
       // מלכודת ספאם: השדה הנסתר נשלח לשרת כמו שהוא, והשרת הוא שמחליט (כך אדם אמיתי לא נבלע בשקט בדף)
 
