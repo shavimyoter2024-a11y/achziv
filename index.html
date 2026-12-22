@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- וובינר אכזיב · כתובת אחת לקמפיין. 70% לגרסה a ו-30% לגרסה d (טום 22/12), ותמיד אותה גרסה (localStorage). מי שקיבל בעבר b או c מוגרל מחדש.
-     ?v=a|b|c|d מכריח גרסה לבדיקה. ה-UTM ושאר הפרמטרים עוברים לגרסה כמו שהם. -->
+<!-- וובינר אכזיב · כתובת אחת לקמפיין. 35% לגרסה a, 35% לגרסה e (כותרת הנחה) ו-30% לגרסה d (טום 22/12), ותמיד אותה גרסה (localStorage). מי שקיבל בעבר b או c מוגרל מחדש.
+     ?v=a|b|c|d|e מכריח גרסה לבדיקה. ה-UTM ושאר הפרמטרים עוברים לגרסה כמו שהם. -->
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://shavimyoter2024-a11y.github.io/achziv/" /><title>וובינר אכזיב · שווים יותר</title>
 <script>
 (function () {
-  var V = ["a", "b", "c", "d"], v = "", q = null;
+  var V = ["a", "b", "c", "d", "e"], v = "", q = null;
   try { q = new URLSearchParams(location.search).get("v"); if (V.indexOf(q) > -1) v = q; } catch (e) {}
   if (!v) { try { v = localStorage.getItem("sy_v_achziv") || ""; } catch (e) {} }
-  if (v !== q && v !== "a" && v !== "d") v = Math.random() < 0.7 ? "a" : "d";
+  if (v !== q && v !== "a" && v !== "d" && v !== "e") { var r = Math.random(); v = r < 0.35 ? "a" : r < 0.7 ? "e" : "d"; }
   try { localStorage.setItem("sy_v_achziv", v); } catch (e) {}
   location.replace(v + "/" + location.search + location.hash);
 })();
