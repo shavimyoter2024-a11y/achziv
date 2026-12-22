@@ -97,6 +97,7 @@
     .done h2 { margin-top: 10px; font: 600 22px/1.25 var(--f-display); }
     .done p { margin-top: 4px; font: 400 17px/1.5 var(--f-body); max-width: 34ch; text-wrap: balance; }
     .done .btn-cal { width: auto; min-width: 240px; margin-top: 14px; padding: 0 24px; }
+    .done #joinBtn + .btn-cal { margin-top: 10px; }
     .done .test-note { margin-top: 10px; color: var(--soft); font-size: 13px; }
     @keyframes fade { from { opacity: 0; } }
 
@@ -501,6 +502,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <span class="done-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
             <h2 id="doneTitle">נרשמתם לוובינר.</h2>
             <p id="doneBody" aria-live="polite">אישור עם כל הפרטים בדרך אליכם בוואטסאפ.</p>
+            <a class="btn btn-cal" id="joinBtn" href="https://chat.whatsapp.com/IOCJwD2NckOJpYVOf3KnAq" target="_blank" rel="noopener" data-cta="whatsapp-join">הצטרפות לקבוצת העסקה</a>
             <a class="btn btn-second btn-cal" id="calBtn" target="_blank" rel="noopener" data-cta="add-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8%20%D7%90%D7%9B%D7%96%D7%99%D7%91%20%C2%B7%20%D7%A9%D7%95%D7%95%D7%99%D7%9D%20%D7%99%D7%95%D7%AA%D7%A8&amp;dates=20270103T180000Z/20270103T190000Z">שמרו את התאריך ביומן</a>
             <p class="test-note" id="doneTest" hidden>מצב בדיקה: הפרטים לא נשלחו.</p>
           </div>
@@ -629,6 +631,14 @@ approval.addEventListener('change',()=>{
       try { if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.ALERT_WEBHOOK_URL, body)) return; } catch (e) {}
       try { fetch(CONFIG.ALERT_WEBHOOK_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch (e) {}
     }
+
+    // כפתור הקבוצה אחרי ההרשמה (טום 22/12): נספר פעם אחת, בנפרד מהליד
+    var joined = false;
+    $("joinBtn").addEventListener("click", function () {
+      if (joined) return; joined = true;
+      track("whatsapp_join", "success-join", 4);
+      try { if (window.fbq) window.fbq("trackCustom", "JoinWhatsApp", { variant: CONFIG.VARIANT }); } catch (e) {}
+    });
 
     // ═════ מצבים ═════
     var DONE_KEY = "sy_done_" + CONFIG.PAGE_ID + "_" + CONFIG.VARIANT;
