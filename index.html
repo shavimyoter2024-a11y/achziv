@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- וובינר אכזיב · כתובת אחת לקמפיין. כל גולש מקבל אחת מ-4 גרסאות בחלוקה שווה, ותמיד את אותה גרסה (localStorage).
+<!-- וובינר אכזיב · כתובת אחת לקמפיין. 70% לגרסה a ו-30% לגרסה d (טום 22/12), ותמיד אותה גרסה (localStorage). מי שקיבל בעבר b או c מוגרל מחדש.
      ?v=a|b|c|d מכריח גרסה לבדיקה. ה-UTM ושאר הפרמטרים עוברים לגרסה כמו שהם. -->
 <html lang="he" dir="rtl">
 <head>
@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://shavimyoter2024-a11y.github.io/achziv/" /><title>וובינר אכזיב · שווים יותר</title>
 <script>
 (function () {
-  var V = ["a", "b", "c", "d"], v = "";
-  try { var q = new URLSearchParams(location.search).get("v"); if (V.indexOf(q) > -1) v = q; } catch (e) {}
+  var V = ["a", "b", "c", "d"], v = "", q = null;
+  try { q = new URLSearchParams(location.search).get("v"); if (V.indexOf(q) > -1) v = q; } catch (e) {}
   if (!v) { try { v = localStorage.getItem("sy_v_achziv") || ""; } catch (e) {} }
-  if (V.indexOf(v) < 0) v = V[Math.floor(Math.random() * V.length)];
+  if (v !== q && v !== "a" && v !== "d") v = Math.random() < 0.7 ? "a" : "d";
   try { localStorage.setItem("sy_v_achziv", v); } catch (e) {}
   location.replace(v + "/" + location.search + location.hash);
 })();
